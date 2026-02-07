@@ -1,0 +1,304 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* 标题样式 */
+header h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏信息 */
+.game-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.player-status {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.player-label {
+    font-weight: bold;
+}
+
+.current-player {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: #333;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.current-player.black {
+    background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+}
+
+.current-player.white {
+    background: linear-gradient(145deg, #f5f5f5, #e0e0e0);
+    color: #333;
+    border: 2px solid #999;
+}
+
+/* 游戏消息 */
+.game-message {
+    min-height: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #667eea;
+    margin-top: 10px;
+}
+
+.game-message.show {
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* 棋盘样式 */
+.board {
+    width: 450px;
+    height: 450px;
+    margin: 0 auto 20px;
+    background: linear-gradient(145deg, #daa520, #cd853f);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    gap: 0;
+}
+
+/* 棋盘格子 */
+.cell {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 棋盘线 */
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #8b4513;
+}
+
+.cell::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: #8b4513;
+}
+
+/* 边界处理 - 移除多余的线 */
+.cell:nth-child(-n+15)::after {
+    top: 50%;
+    height: 50%;
+}
+
+.cell:nth-child(n+211)::after {
+    height: 50%;
+}
+
+.cell:nth-child(15n+1)::before {
+    left: 50%;
+    width: 50%;
+}
+
+.cell:nth-child(15n)::before {
+    width: 50%;
+}
+
+/* 星位点 */
+.cell.star-point::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #8b4513;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+/* 棋子样式 */
+.piece {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s ease;
+    animation: placepiece 0.2s ease-out;
+}
+
+@keyframes placepiece {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.piece.black {
+    background: radial-gradient(circle at 30% 30%, #555, #000);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #ddd);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    border: 1px solid #ccc;
+}
+
+/* 最后一个落子标记 */
+.piece.last-move::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: red;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(255, 0, 0, 0.8);
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(145deg, #5568d3, #65408a);
+}
+
+.btn-secondary {
+    background: linear-gradient(145deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(145deg, #d982eb, #e04a5f);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 0.9em;
+    margin-top: 15px;
+}
+
+/* 响应式设计 */
+@media (max-width: 500px) {
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .board {
+        width: 300px;
+        height: 300px;
+    }
+
+    .piece {
+        width: 18px;
+        height: 18px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

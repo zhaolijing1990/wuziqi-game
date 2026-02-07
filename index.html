@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋</h1>
+        </header>
+
+        <main>
+            <!-- 游戏状态显示 -->
+            <div class="game-info">
+                <div class="player-status">
+                    <span class="player-label">当前玩家：</span>
+                    <span id="currentPlayer" class="current-player">黑棋</span>
+                </div>
+                <div id="gameMessage" class="game-message"></div>
+            </div>
+
+            <!-- 棋盘 -->
+            <div id="board" class="board"></div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button id="restartBtn" class="btn btn-primary">重新开始</button>
+                <button id="undoBtn" class="btn btn-secondary">悔棋</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>规则：先连成五子者获胜</p>
+        </footer>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
